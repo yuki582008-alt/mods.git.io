@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Addons Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js"></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fab fa-minecraft"></i>
+                    <span>Minecraft Addons Hub</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#" data-room="home" class="nav-link active"><i class="fas fa-home"></i> Beranda</a></li>
+                    <li><a href="#" data-room="addons" class="nav-link"><i class="fas fa-cube"></i> Addons</a></li>
+                    <li><a href="#" data-room="maps" class="nav-link"><i class="fas fa-map"></i> Maps</a></li>
+                    <li><a href="#" data-room="skins" class="nav-link"><i class="fas fa-user"></i> Skins</a></li>
+                    <li><a href="#" data-room="resource" class="nav-link"><i class="fas fa-paint-brush"></i> Resource Packs</a></li>
+                    <li><a href="#" data-room="upload" class="nav-link"><i class="fas fa-upload"></i> Upload</a></li>
+                </ul>
+                <div class="search-container">
+                    <input type="text" id="searchInput" class="search-box" placeholder="Cari konten...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="room-indicator">
+                    <span id="currentRoom">Ruangan: Beranda</span>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Container - Hanya 1 ruangan aktif -->
+    <main class="main-container">
+        
+        <!-- RUANGAN 1: BERANDA -->
+        <section id="room-home" class="room active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1><i class="fab fa-minecraft"></i> Selamat Datang di Ruangan Beranda</h1>
+                    <p>Ruang utama Minecraft Addons Hub. Pilih ruangan kategori di navbar untuk melihat konten!</p>
+                    <div class="hero-buttons">
+                        <a href="#" data-room="addons" class="btn btn-primary">Masuk Ruangan Addons</a>
+                        <a href="#" data-room="upload" class="btn btn-secondary">Masuk Ruangan Upload</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="categories">
+                    <h2>Kategori Populer</h2>
+                    <div class="category-grid">
+                        <div class="category-card" data-room="addons">
+                            <i class="fas fa-cube"></i>
+                            <h3>Addons</h3>
+                            <p>Behavior & Resource Packs</p>
+                        </div>
+                        <div class="category-card" data-room="maps">
+                            <i class="fas fa-map"></i>
+                            <h3>Maps</h3>
+                            <p>Adventure, Survival, PvP</p>
+                        </div>
+                        <div class="category-card" data-room="skins">
+                            <i class="fas fa-user"></i>
+                            <h3>Skins</h3>
+                            <p>Skinpack HD & Custom</p>
+                        </div>
+                        <div class="category-card" data-room="resource">
+                            <i class="fas fa-paint-brush"></i>
+                            <h3>Resource Packs</h3>
+                            <p>Texture & Shader Packs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RUANGAN 2: ADDONS -->
+        <section id="room-addons" class="room">
+            <div class="room-header">
+                <h1><i class="fas fa-cube"></i> Ruangan Addons</h1>
+                <p>Semua Addons Minecraft Bedrock Edition</p>
+                <div class="room-controls">
+                    <input type="text" class="room-search" placeholder="Cari di ruangan ini...">
+                    <select class="version-filter">
+                        <option value="">Semua Versi</option>
+                        <option value="26.0">26.0+</option>
+                        <option value="1.20">1.20+</option>
+                        <option value="1.19">1.19</option>
+                    </select>
+                </div>
+            </div>
+            <div class="container">
+                <div class="pagination-info" id="addonsPageInfo"></div>
+                <div class="content-grid" id="addonsGrid"></div>
+                <div class="pagination" id="addonsPagination"></div>
+            </div>
+        </section>
+
+        <!-- RUANGAN 3: MAPS -->
+        <section id="room-maps" class="room">
+            <div class="room-header">
+                <h1><i class="fas fa-map"></i> Ruangan Maps</h1>
+                <p>Adventure, Survival, PvP Maps terbaik</p>
+                <div class="room-controls">
+                    <input type="text" class="room-search" placeholder="Cari di ruangan ini...">
+                    <select class="version-filter">
+                        <option value="">Semua Versi</option>
+                        <option value="26.0">26.0+</option>
+                        <option value="1.20">1.20+</option>
+                    </select>
+                </div>
+            </div>
+            <div class="container">
+                <div class="pagination-info" id="mapsPageInfo"></div>
+                <div class="content-grid" id="mapsGrid"></div>
+                <div class="pagination" id="mapsPagination"></div>
+            </div>
+        </section>
+
+        <!-- RUANGAN 4: SKINS -->
+        <section id="room-skins" class="room">
+            <div class="room-header">
+                <h1><i class="fas fa-user"></i> Ruangan Skins</h1>
+                <p>Skinpack HD dan Custom Skins</p>
+                <div class="room-controls">
+                    <input type="text" class="room-search" placeholder="Cari di ruangan ini...">
+                </div>
+            </div>
+            <div class="container">
+                <div class="pagination-info" id="skinsPageInfo"></div>
+                <div class="content-grid" id="skinsGrid"></div>
+                <div class="pagination" id="skinsPagination"></div>
+            </div>
+        </section>
+
+        <!-- RUANGAN 5: RESOURCE PACKS -->
+        <section id="room-resource" class="room">
+            <div class="room-header">
+                <h1><i class="fas fa-paint-brush"></i> Ruangan Resource Packs</h1>
+                <p>Texture Packs dan Shader Packs</p>
+                <div class="room-controls">
+                    <input type="text" class="room-search" placeholder="Cari di ruangan ini...">
+                    <select class="version-filter">
+                        <option value="">Semua Versi</option>
+                        <option value="26.0">26.0+</option>
+                        <option value="1.20">1.20+</option>
+                    </select>
+                </div>
+            </div>
+            <div class="container">
+                <div class="pagination-info" id="resourcePageInfo"></div>
+                <div class="content-grid" id="resourceGrid"></div>
+                <div class="pagination" id="resourcePagination"></div>
+            </div>
+        </section>
+
+        <!-- RUANGAN 6: UPLOAD -->
+        <section id="room-upload" class="room">
+            <div class="container">
+                <div class="room-header">
+                    <h1><i class="fas fa-upload"></i> Ruangan Upload Konten</h1>
+                    <p>Bagikan Addon, Map, atau Skin Anda ke komunitas!</p>
+                </div>
+                
+                <div class="upload-form-container">
+                    <form id="uploadForm" class="upload-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="title">Judul *</label>
+                                <input type="text" id="title" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="category">Kategori *</label>
+                                <select id="category" required>
+                                    <option value="addons">Addons</option>
+                                    <option value="maps">Maps</option>
+                                    <option value="skins">Skins</option>
+                                    <option value="resource">Resource Packs</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="version">Versi MC</label>
+                                <select id="version">
+                                    <option value="">Semua Versi</option>
+                                    <option value="26.0">26.0+</option>
+                                    <option value="1.20">1.20+</option>
+                                    <option value="1.19">1.19</option>
+                                    <option value="1.18">1.18</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="downloadLink">Link Download *</label>
+                                <input type="url" id="downloadLink" placeholder="https://drive.google.com/..." required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="thumbnail">Thumbnail</label>
+                            <input type="url" id="thumbnail" placeholder="https://example.com/image.png">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="description">Deskripsi</label>
+                            <textarea id="description" rows="4" placeholder="Fitur unggahan Anda..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <i class="fas fa-upload"></i> Bagikan ke Ruangan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Detail Modal -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalImage" src="" alt="">
+                </div>
+                <div class="modal-details">
+                    <h2 id="modalTitle"></h2>
+                    <div class="modal-meta">
+                        <p><strong>Kategori:</strong> <span id="modalCategory"></span></p>
+                        <p><strong>Versi MC:</strong> <span id="modalVersion"></span></p>
+                        <p><strong>Tanggal Upload:</strong> <span id="modalDate"></span></p>
+                        <p><strong>Download:</strong> <span id="modalDownloads">0</span></p>
+                    </div>
+                    <h3>Deskripsi</h3>
+                    <p id="modalDescription" class="modal-description"></p>
+                    <div class="modal-actions">
+                        <button class="btn btn-primary" id="modalDownloadBtn">
+                            <i class="fas fa-download"></i> Download Sekarang
+                        </button>
+                        <button class="btn btn-secondary" id="modalDeleteBtn">
+                            <i class="fas fa-trash"></i> Hapus
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Minecraft Addons Hub - Multi Ruangan System</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
